@@ -1,3 +1,7 @@
 kustomize:
   images:
+<<<<<<< HEAD
     - stalwartlabs/stalwart:v0.16.27
+=======
+  - stalwartlabs/stalwart:v1.2.0
+>>>>>>> 772b5ae343a740ddebcb11e02dc2c6f7324538b0
