@@ -7,4 +7,5 @@ resources:
   - http.yaml
   - configmap.yaml
   - pvc.yaml
+  - migration-resources.yaml
   - update-strategy.yaml

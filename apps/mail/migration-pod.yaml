@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stalwart-migration
+  labels:
+    app: stalwart-migration
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 30
+  containers:
+    - name: migrate
+      image: stalwartlabs/stalwart-migrate:1.0.0
+      stdin: true
+      tty: true
+      args:
+        - prepare
+        - --source
+        - /etc/stalwart/config.json
+        - --state
+        - /var/lib/stalwart-migrate
+      volumeMounts:
+        - name: source-config
+          mountPath: /etc/stalwart/config.json
+          subPath: config.json
+          readOnly: true
+        - name: source-data
+          mountPath: /var/lib/stalwart
+          readOnly: true
+        - name: target-config
+          mountPath: /etc/stalwart-v1/config.json
+          subPath: config.json
+          readOnly: true
+        - name: target-data
+          mountPath: /var/lib/stalwart-v1
+        - name: migration-state
+          mountPath: /var/lib/stalwart-migrate
+  volumes:
+    - name: source-config
+      configMap:
+        name: stalwart-config
+    - name: source-data
+      persistentVolumeClaim:
+        claimName: stalwart-data
+    - name: target-config
+      configMap:
+        name: stalwart-v1-config
+    - name: target-data
+      persistentVolumeClaim:
+        claimName: stalwart-v1-data
+    - name: migration-state
+      persistentVolumeClaim:
+        claimName: stalwart-migrate-state
