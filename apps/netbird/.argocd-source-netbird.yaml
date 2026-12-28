@@ -1,4 +1,4 @@
 kustomize:
   images:
-  - netbirdio/netbird-server:0.86.0
+  - netbirdio/netbird-server:0.86.1
   - netbirdio/dashboard:main@sha256:d7eae7daed595f8b96e9606a9806c6a836348b548cc56c88db374a0a1d29eb73
